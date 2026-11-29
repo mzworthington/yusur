@@ -9,61 +9,45 @@ const BALLOONS = [
   { left: '70%', delay: '0.8s', color: '#fb7185', size: '2.6rem', duration: '10s' },
 ] as const;
 
-const CONFETTI = [
-  { left: '8%', delay: '0s', duration: '6.2s', color: '#ff4d8d', rotate: '-22deg', kind: 'rect' },
-  { left: '14%', delay: '1.1s', duration: '7.4s', color: '#ffe56a', rotate: '18deg', kind: 'dot' },
-  { left: '21%', delay: '0.4s', duration: '5.6s', color: '#67e8f9', rotate: '40deg', kind: 'rect' },
-  { left: '28%', delay: '2.2s', duration: '8.1s', color: '#fff', rotate: '-8deg', kind: 'slash' },
-  { left: '35%', delay: '0.8s', duration: '6.8s', color: '#c4b5fd', rotate: '12deg', kind: 'dot' },
-  {
-    left: '42%',
-    delay: '1.6s',
-    duration: '7.9s',
-    color: '#fb7185',
-    rotate: '-30deg',
-    kind: 'rect',
-  },
-  {
-    left: '49%',
-    delay: '0.2s',
-    duration: '5.9s',
-    color: '#ffe56a',
-    rotate: '26deg',
-    kind: 'slash',
-  },
-  { left: '56%', delay: '2.6s', duration: '8.4s', color: '#22d3ee', rotate: '-14deg', kind: 'dot' },
-  { left: '63%', delay: '1.3s', duration: '6.5s', color: '#ff2d95', rotate: '8deg', kind: 'rect' },
-  {
-    left: '71%',
-    delay: '0.6s',
-    duration: '7.2s',
-    color: '#fff7c2',
-    rotate: '-36deg',
-    kind: 'slash',
-  },
-  { left: '78%', delay: '1.9s', duration: '5.4s', color: '#a78bfa', rotate: '20deg', kind: 'dot' },
-  { left: '86%', delay: '0.9s', duration: '8.8s', color: '#f97316', rotate: '-6deg', kind: 'rect' },
-  {
-    left: '93%',
-    delay: '2.1s',
-    duration: '6.1s',
-    color: '#ffe56a',
-    rotate: '32deg',
-    kind: 'slash',
-  },
-  { left: '4%', delay: '3s', duration: '7.7s', color: '#67e8f9', rotate: '14deg', kind: 'dot' },
-  {
-    left: '18%',
-    delay: '3.4s',
-    duration: '6.4s',
-    color: '#ff4d8d',
-    rotate: '-28deg',
-    kind: 'rect',
-  },
-  { left: '46%', delay: '2.8s', duration: '9s', color: '#fff', rotate: '6deg', kind: 'slash' },
-  { left: '67%', delay: '3.2s', duration: '5.8s', color: '#fb7185', rotate: '-16deg', kind: 'dot' },
-  { left: '82%', delay: '2.4s', duration: '7.6s', color: '#c4b5fd', rotate: '24deg', kind: 'rect' },
-] as const;
+type ConfettiKind = 'rect' | 'dot' | 'slash';
+
+const CONFETTI_TABLE = `
+8% 0s 6.2s #ff4d8d -22deg rect
+14% 1.1s 7.4s #ffe56a 18deg dot
+21% 0.4s 5.6s #67e8f9 40deg rect
+28% 2.2s 8.1s #fff -8deg slash
+35% 0.8s 6.8s #c4b5fd 12deg dot
+42% 1.6s 7.9s #fb7185 -30deg rect
+49% 0.2s 5.9s #ffe56a 26deg slash
+56% 2.6s 8.4s #22d3ee -14deg dot
+63% 1.3s 6.5s #ff2d95 8deg rect
+71% 0.6s 7.2s #fff7c2 -36deg slash
+78% 1.9s 5.4s #a78bfa 20deg dot
+86% 0.9s 8.8s #f97316 -6deg rect
+93% 2.1s 6.1s #ffe56a 32deg slash
+4% 3s 7.7s #67e8f9 14deg dot
+18% 3.4s 6.4s #ff4d8d -28deg rect
+46% 2.8s 9s #fff 6deg slash
+67% 3.2s 5.8s #fb7185 -16deg dot
+82% 2.4s 7.6s #c4b5fd 24deg rect
+`.trim();
+
+function confettiKind(value: string): ConfettiKind {
+  if (value === 'rect' || value === 'dot' || value === 'slash') return value;
+  throw new Error(`Unknown confetti kind: ${value}`);
+}
+
+const CONFETTI = CONFETTI_TABLE.split('\n').map((row) => {
+  const [left, delay, duration, color, rotate, kind] = row.split(' ');
+  return {
+    left: left ?? '',
+    delay: delay ?? '',
+    duration: duration ?? '',
+    color: color ?? '',
+    rotate: rotate ?? '',
+    kind: confettiKind(kind ?? ''),
+  };
+});
 
 const RIBBON = 'Happy Birth Yusur ✦ Happy Birth Yusur ✦ Happy Birth Yusur ✦ Happy Birth Yusur ✦ ';
 

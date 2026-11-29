@@ -1,6 +1,6 @@
 {
   "disabled": false,
   "lastTestOutcome": "pass",
-  "lastTestCommand": "pnpm exec vitest run src/test/shareCard.test.ts",
-  "lastTestAt": "2026-11-27T13:46:36.059Z"
+  "lastTestCommand": "pnpm test -- src/docs/pages.test.ts src/pages/SplashPage.test.tsx",
+  "lastTestAt": "2026-11-29T16:08:37.213Z"
 }

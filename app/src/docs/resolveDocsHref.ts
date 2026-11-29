@@ -1,3 +1,11 @@
+export function trimEdgeSlashes(value: string): string {
+  let start = 0;
+  let end = value.length;
+  while (start < end && value.charCodeAt(start) === 47) start += 1;
+  while (end > start && value.charCodeAt(end - 1) === 47) end -= 1;
+  return start === 0 && end === value.length ? value : value.slice(start, end);
+}
+
 /**
  * Resolve a Markdown href to an in-app `/docs/...` path when it targets a
  * registered docs page (including nested ADR slugs).
@@ -42,7 +50,7 @@ export function resolveDocsHref(
     joined = joined.slice(0, -'/index'.length);
   }
 
-  const slug = joined.replace(/^\/+|\/+$/g, '');
+  const slug = trimEdgeSlashes(joined);
   if (slug === '' || knownSlugs.has(slug)) {
     return slug === '' ? '/docs' : `/docs/${slug}`;
   }

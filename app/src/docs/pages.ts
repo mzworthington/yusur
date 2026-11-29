@@ -10,6 +10,7 @@ import workflows from '../../../docs/workflows.md?raw';
 import adrIndex from '../../../docs/ADRs/README.md?raw';
 import adr0001 from '../../../docs/ADRs/0001-cloudflare-pages-pulumi-wrangler.md?raw';
 import { titleFromMarkdown } from './presentDocsMarkdown';
+import { trimEdgeSlashes } from './resolveDocsHref';
 
 export type DocPage = {
   slug: string;
@@ -53,6 +54,6 @@ export function docsNavPages(): DocPage[] {
 }
 
 export function findDocPage(slug: string | undefined): DocPage {
-  const key = (slug ?? '').replace(/^\/+|\/+$/g, '');
+  const key = trimEdgeSlashes(slug ?? '');
   return DOC_PAGES.find((page) => page.slug === key) ?? DOC_PAGES[0]!;
 }

@@ -55,8 +55,34 @@ export function presentDocsMarkdown(markdown: string): string {
   return splitDocsMarkdown(markdown).body;
 }
 
-/** Title from first ATX heading, else a humanized fallback. */
+function isHeadingSpace(code: number): boolean {
+  return code === 32 || code === 9;
+}
+
+/** Title from the first ATX heading (`#` plus spaces), else the fallback. */
 export function titleFromMarkdown(markdown: string, fallback: string): string {
-  const heading = markdown.match(/^#\s+(.+)$/m);
-  return heading?.[1]?.trim() || fallback;
+  let lineStart = 0;
+  const length = markdown.length;
+  while (lineStart <= length) {
+    let lineEnd = markdown.indexOf('\n', lineStart);
+    if (lineEnd === -1) lineEnd = length;
+    let end = lineEnd;
+    if (end > lineStart && markdown.charCodeAt(end - 1) === 13) end -= 1;
+    if (
+      markdown.charCodeAt(lineStart) === 35 &&
+      isHeadingSpace(markdown.charCodeAt(lineStart + 1))
+    ) {
+      let contentStart = lineStart + 1;
+      while (contentStart < end && isHeadingSpace(markdown.charCodeAt(contentStart)))
+        contentStart += 1;
+      let contentEnd = end;
+      while (contentEnd > contentStart && isHeadingSpace(markdown.charCodeAt(contentEnd - 1))) {
+        contentEnd -= 1;
+      }
+      if (contentEnd > contentStart) return markdown.slice(contentStart, contentEnd);
+    }
+    if (lineEnd === length) break;
+    lineStart = lineEnd + 1;
+  }
+  return fallback;
 }

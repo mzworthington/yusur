@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DOC_SLUGS, findDocPage } from './pages';
-import { presentDocsMarkdown, splitDocsMarkdown } from './presentDocsMarkdown';
+import { presentDocsMarkdown, splitDocsMarkdown, titleFromMarkdown } from './presentDocsMarkdown';
 import { resolveDocsHref } from './resolveDocsHref';
 
 describe('splitDocsMarkdown', () => {
@@ -35,5 +35,8 @@ describe('ADR docs pages', () => {
     expect(resolveDocsHref('./0001-cloudflare-pages-pulumi-wrangler.md', 'adrs', DOC_SLUGS)).toBe(
       '/docs/adrs/0001-cloudflare-pages-pulumi-wrangler',
     );
+    expect(findDocPage('//adrs//').slug).toBe('adrs');
+    expect(titleFromMarkdown('#  Birth day  \n\n## skipped', 'fallback')).toBe('Birth day');
+    expect(titleFromMarkdown('no heading', 'fallback')).toBe('fallback');
   });
 });
