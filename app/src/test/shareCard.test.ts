@@ -15,4 +15,14 @@ describe('birthday share card', () => {
     expect(html).not.toContain('product work, not plumbing');
     expect(favicon).toContain('#ff2d95');
   });
+
+  it('ships an origin robots.txt that lets retrieval agents read the party page', () => {
+    const robots = readFileSync(path.join(appRoot, 'public/robots.txt'), 'utf8');
+
+    expect(robots).toMatch(/User-agent:\s*\*\s*\nAllow:\s*\//);
+    expect(robots).toMatch(/User-agent:\s*Google-Extended\s*\nAllow:\s*\//);
+    expect(robots).toMatch(/User-agent:\s*ChatGPT-User\s*\nAllow:\s*\//);
+    expect(robots).toMatch(/User-agent:\s*GPTBot\s*\nDisallow:\s*\//);
+    expect(robots).toContain('Sitemap: https://yusur.co.uk/');
+  });
 });
