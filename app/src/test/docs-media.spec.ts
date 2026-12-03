@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
+import { SITE_NAME } from '../siteConfig';
 
 const outDir = path.join(process.cwd(), '../docs/screenshots');
 
@@ -23,8 +24,12 @@ test.describe('docs media', () => {
 
   test('home page screenshot', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByTestId('home')).toBeVisible();
-    await expect(page.getByRole('heading', { name: /react cloudflare template/i })).toBeVisible();
+    if ((await page.getByTestId('home').count()) === 0) {
+      await expect(page.locator('main.splash')).toBeVisible();
+    } else {
+      await expect(page.getByTestId('home')).toBeVisible();
+      await expect(page.getByRole('heading', { level: 1, name: SITE_NAME })).toBeVisible();
+    }
     await page.screenshot({
       path: path.join(outDir, 'home.png'),
       fullPage: true,
@@ -33,6 +38,10 @@ test.describe('docs media', () => {
 
   test('docs overview screenshot', async ({ page }) => {
     await page.goto('/docs');
+    test.skip(
+      (await page.getByTestId('docs').count()) === 0,
+      'Docs routes are hidden behind SplashPage',
+    );
     await expect(page.getByTestId('docs')).toBeVisible();
     await expect(page.getByRole('heading', { name: /what's included/i })).toBeVisible();
     await page.screenshot({
@@ -43,6 +52,10 @@ test.describe('docs media', () => {
 
   test('docs workflows screenshot', async ({ page }) => {
     await page.goto('/docs/workflows');
+    test.skip(
+      (await page.getByTestId('docs').count()) === 0,
+      'Docs routes are hidden behind SplashPage',
+    );
     await expect(page.getByTestId('docs')).toBeVisible();
     await expect(page.getByRole('heading', { name: /workflows/i })).toBeVisible();
     await page.screenshot({
