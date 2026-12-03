@@ -33,4 +33,11 @@ describe('pnpm workspace security overrides', () => {
     expect(lockfile).toMatch(/^ {2}'@puppeteer\/browsers@3\.2\.2':/m);
     expect(lockfile).not.toMatch(/^ {2}extract-zip@/m);
   });
+
+  it('replaces glob 13 and minimatch 10 with safe patched versions', () => {
+    expect(workspaceYaml).toMatch(/^\s+'glob@13':\s*['"]>=14\.0\.6['"]\s*$/m);
+    expect(workspaceYaml).toMatch(/^\s+'minimatch@10':\s*['"]>=11\.0\.8['"]\s*$/m);
+    expect(lockfile).not.toMatch(/^ {2}minimatch@10\./m);
+    expect(lockfile).toMatch(/^ {2}minimatch@11\./m);
+  });
 });
