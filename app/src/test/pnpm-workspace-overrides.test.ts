@@ -40,4 +40,12 @@ describe('pnpm workspace security overrides', () => {
     expect(lockfile).not.toMatch(/^ {2}minimatch@10\./m);
     expect(lockfile).toMatch(/^ {2}minimatch@11\./m);
   });
+
+  it('pins cross-spawn 7.x within <8 so CJS default import in execa keeps working', () => {
+    expect(workspaceYaml).toMatch(
+      /^\s+'cross-spawn@>=7\.0\.0 <7\.1\.0':\s*['"]>=7\.1\.0 <8['"]\s*$/m,
+    );
+    expect(lockfile).not.toMatch(/^ {2}cross-spawn@8\./m);
+    expect(lockfile).toMatch(/^ {2}cross-spawn@7\.1\./m);
+  });
 });
