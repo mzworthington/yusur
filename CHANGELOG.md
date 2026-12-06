@@ -59,3 +59,10 @@
 - *(deps)* Bump the npm-minor-patch group across 1 directory with 3 updates
 - Update sonar project key
 - Fix deps
+
+## 2026-12-06
+
+### 🧰 Maintenance & Dependencies
+
+- *(deps)* Bump @pulumi/pulumi
+- *(deps)* Bump the npm-minor-patch group in /app with 9 updates
