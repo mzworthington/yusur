@@ -37,8 +37,14 @@ describe('pnpm workspace security overrides', () => {
   it('replaces glob 13 and minimatch 10 with safe patched versions', () => {
     expect(workspaceYaml).toMatch(/^\s+'glob@13':\s*['"]>=14\.0\.6['"]\s*$/m);
     expect(workspaceYaml).toMatch(/^\s+'minimatch@10':\s*['"]>=11\.0\.8['"]\s*$/m);
+    // Vulnerable package entries must stay out. After @lhci/cli 0.17 the tree
+    // may omit both packages entirely; that is fine as long as 10/13 do not appear.
     expect(lockfile).not.toMatch(/^ {2}minimatch@10\./m);
-    expect(lockfile).toMatch(/^ {2}minimatch@11\./m);
+    expect(lockfile).not.toMatch(/^ {2}glob@13\./m);
+    const minimatchMajors = [...lockfile.matchAll(/^ {2}minimatch@(\d+)\./gm)].map((match) =>
+      Number(match[1]),
+    );
+    expect(minimatchMajors.every((major) => major >= 11)).toBe(true);
   });
 
   it('pins cross-spawn 7.x within <8 so CJS default import in execa keeps working', () => {
