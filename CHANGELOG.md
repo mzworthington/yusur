@@ -66,3 +66,28 @@
 
 - *(deps)* Bump @pulumi/pulumi
 - *(deps)* Bump the npm-minor-patch group in /app with 9 updates
+
+## 2026-12-13
+
+### 🧰 Maintenance & Dependencies
+
+- *(deps)* Bump the npm-minor-patch group
+
+## 2026-12-15
+
+### 🐛 Bug Fixes
+
+- *(agents)* Keep the handshake to project notes
+
+### 🧰 Maintenance & Dependencies
+
+- *(hooks)* Check conventional subject before the slow pre-commit gate
+
+## 2026-12-20
+
+### 🧰 Maintenance & Dependencies
+
+- *(deps)* Bump the npm-minor-patch group (#13)
+- *(deps)* Bump the npm-minor-patch group across 1 directory with 13 updates (#14)
+- Auto-merge Dependabot development dependency PRs
+- *(deps)* Bump posthog-js in /app in the npm-prod-minor-patch group (#15)
