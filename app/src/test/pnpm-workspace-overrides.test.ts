@@ -54,4 +54,10 @@ describe('pnpm workspace security overrides', () => {
     expect(lockfile).not.toMatch(/^ {2}cross-spawn@8\./m);
     expect(lockfile).toMatch(/^ {2}cross-spawn@7\.1\./m);
   });
+
+  it('pins semver 7.x past the GHSA-rfgr-cjwv-66j6 range-parsing ReDoS', () => {
+    expect(workspaceYaml).toMatch(/^\s+'semver@>=7\.0\.0 <7\.8\.6':\s*['"]>=7\.8\.6['"]\s*$/m);
+    expect(lockfile).toMatch(/^ {2}semver@7\.8\.6:/m);
+    expect(lockfile).not.toMatch(/^ {2}semver@7\.8\.5:/m);
+  });
 });
